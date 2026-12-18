@@ -1,63 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
+<!-- Made by docs/site/build.py: change the texts there, not here. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anteno: your Android phone's SIM, on every device</title>
-<meta name="description" content="Anteno turns your Android phone into a gateway: calls, texts, notifications, files and its screen on your iPhone, Mac, Windows PC, other Android phones and Linux. No server, no account.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<title>Anteno: one SIM, every device</title>
+<meta name="description" content="Anteno brings your Android phone's calls, texts, notifications, files and screen to your iPhone, Mac, Windows PC and other Android phones. No server, no account.">
+<meta property="og:title" content="Anteno: one SIM, every device"><meta property="og:description" content="Anteno brings your Android phone's calls, texts, notifications, files and screen to your iPhone, Mac, Windows PC and other Android phones. No server, no account.">
+<link rel="alternate" hreflang="en" href="https://anteno-app.github.io/"><link rel="alternate" hreflang="fa" href="https://anteno-app.github.io/fa/">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="home.css"><script src="theme.js"></script>
 </head>
 <body>
-<header class="top">
-  <img src="icon.png" alt=""><b>Anteno</b>
-  <nav><a href="#features">Features</a><a href="#start">Get started</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-</header>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="./"><img src="icon.png" alt="">Anteno</a>
+  <nav><a href="#features">Features</a><a href="#how">Setup</a><a href="#security">Privacy</a><a href="#faq">Questions</a><a href="support.html">Support</a></nav>
+  <div class="end"><button class="theme" type="button" aria-label="Light or dark" title="Light or dark"></button><a class="lang" href="fa/" lang="fa">فارسی</a><a class="btn primary small" href="#download">Download</a></div>
+</div></header>
 <main>
-  <section class="hero">
-    <img src="icon.png" alt="Anteno">
-    <h1>One SIM. Every device.</h1>
-    <p>Anteno turns your Android phone into a gateway. Make calls, send texts, see notifications, move files and use its
-       screen from your iPhone, Mac, Windows PC or another Android phone. Directly, privately, with no server in between.</p>
-    <ul class="platforms">
-      <li>Android (gateway)</li><li>iPhone &amp; iPad</li><li>Mac</li><li>Windows</li><li>Android</li><li class="soon">Linux, coming soon</li>
-    </ul>
-  </section>
-
-  <h2 id="features">Everything your phone does, wherever you are</h2>
-  <div class="grid">
-    <div class="card"><h3>Calls</h3><p>Answer and place calls on the phone's SIM cards from any device, with clear sound, dual-SIM choice, call recording and voicemail.</p></div>
-    <div class="card"><h3>Texts</h3><p>Read and send SMS, see delivery, copy one-time codes in a tap, lock private chats and block numbers.</p></div>
-    <div class="card"><h3>Notifications</h3><p>The phone's notifications on your devices: reply to them, open them on the phone, clear them on both sides, mute an app.</p></div>
-    <div class="card"><h3>Screen sharing</h3><p>See and use the phone's screen with very low delay, its sound included, or a full desktop with app windows.</p></div>
-    <div class="card"><h3>Apps in their own windows</h3><p>Open any app of the phone alone in a window of its own, and pin your favourites.</p></div>
-    <div class="card"><h3>Files</h3><p>Browse the phone's storage, drag files in and out, and move whole folders at full speed.</p></div>
-    <div class="card"><h3>Shared clipboard</h3><p>Copy on one device, paste on another. Send a text on purpose and keep it in a list. Passwords never go.</p></div>
-    <div class="card"><h3>Status at a glance</h3><p>Battery, signal of both SIMs and the network type, in widgets, the menu bar and the Dynamic Island.</p></div>
-    <div class="card"><h3>Phone controls</h3><p>Wi-Fi, hotspot, mobile data, airplane mode, sounds and Find My Phone, from your other devices.</p></div>
-    <div class="card"><h3>Internet over a cable</h3><p>On a Mac, use the phone's mobile data over the USB cable, without the hotspot.</p></div>
-    <div class="card"><h3>Your Mac on the phone</h3><p>Show your Mac's screen on the Android phone.</p></div>
-    <div class="card"><h3>Three ways to connect</h3><p>Bluetooth, Wi-Fi or a USB cable. Anteno picks the best one and moves between them by itself.</p></div>
-  </div>
-
-  <h2>Private by design</h2>
-  <div class="grid">
-    <div class="card"><h3>No server</h3><p>Your devices talk to your phone directly. Nothing passes through us, because we have nothing to pass it through.</p></div>
-    <div class="card"><h3>No account</h3><p>No sign-up, no ads, no analytics, no tracking.</p></div>
-    <div class="card"><h3>Encrypted</h3><p>Every link is encrypted with a key made when you pair by scanning a QR code. Only your devices have it.</p></div>
-  </div>
-
-  <h2 id="start">Get started</h2>
-  <ol class="steps">
-    <li>Install <b>Anteno</b> on the Android phone whose SIM cards you want to use. It becomes the gateway.</li>
-    <li>Install Anteno on your iPhone, iPad, Mac, Windows PC or another Android phone.</li>
-    <li>Scan the QR code the gateway shows. That's it: calls, texts and everything else now reach that device.</li>
-  </ol>
-  <p class="muted">On iPhone you can try everything first with sample data: tap “Try the Demo” on the first screen.</p>
-
-  <h2>Questions?</h2>
-  <p><a class="button" href="support.html">Support</a>&nbsp; or write to <a href="mailto:antenoapp@gmail.com">antenoapp@gmail.com</a></p>
+<div class="wrap hero">
+  <span class="pill"><b>New</b> · Control Center buttons, widgets and Siri on iPhone and Mac</span>
+  <h1>One SIM.<br><span class="grad">Every device.</span></h1>
+  <p class="lead">The SIM stays in one Android phone. Its calls, texts and notifications reach your iPhone, Mac, Windows PC and your other Android phone. No server, no account.</p>
+  <div class="ctas"><a class="btn primary" href="#download">Get Anteno</a><a class="btn ghost" href="#features">See what it does</a></div>
+  <ul class="chips"><li>iPhone &amp; iPad</li><li>Mac</li><li>Windows</li><li>Android</li><li class="soon">Linux · coming soon</li></ul>
+  <div class="stage"><img class="mac" src="img/mac.jpg" alt="Anteno on a Mac" width="1024" height="768"><img class="phone" src="img/recents.jpg" alt="Anteno on an iPhone" width="660" height="1287"></div>
+</div>
+<section><div class="wrap"><div class="kicker">Why Anteno</div><h2>Your number, on the device<br>in your hand.</h2><p class="sec-lead">Keep one phone with the SIM at home, in the car or in a bag. Anteno brings everything that reaches it to the device you are using.</p>
+  <div class="pains"><div class="pain"><div class="num">1</div><h3>phone holds the SIMs</h3><p>Both SIM cards of that phone work on every device, each with its own name and colour.</p></div><div class="pain"><div class="num">3</div><h3>ways to connect</h3><p>Bluetooth, Wi-Fi and USB cable. Anteno picks the best one and moves between them by itself.</p></div><div class="pain"><div class="num">0</div><h3>servers in between</h3><p>Your devices talk to each other directly, and no internet is needed.</p></div></div></div></section>
+<section id="features"><div class="wrap"><div class="kicker">Features</div><h2>Everything your phone does,<br>on every device you own.</h2><p class="sec-lead">Not just calls and texts: the phone's screen, its apps and its files too.</p><div class="feats"><div class="feat wide"><div class="ic" style="background:var(--accent)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 4l1 4-2 1.6a12 12 0 0 0 6.400 6.400L16 14l4 1 .5 2.500a3 3 0 0 1-3 3A14 14 0 0 1 3.500 6.500a3 3 0 0 1 3-3z"/></svg></div><h3>Calls</h3><p>Answer on your iPhone's lock screen or your Mac, choose the SIM, record where the law allows it, get voicemail. Clear sound over Wi-Fi.</p></div><div class="feat"><div class="ic" style="background:#30d158"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v8.500A1.500 1.500 0 0 1 20 17h-8l-4.500 3.500V17H4a1.500 1.500 0 0 1-1.500-1.500V7A1.500 1.500 0 0 1 4 5.500z"/></svg></div><h3>Texts and codes</h3><p>Every SMS the moment it arrives, replies from any device, one-time codes ready to copy, scheduled messages.</p></div><div class="feat"><div class="ic" style="background:#5e5ce6"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8.500 20h7M12 16.500V20"/></svg></div><h3>Screen and apps</h3><p>The phone's screen with very low delay. On a computer, any Android app in a window of its own.</p></div><div class="feat"><div class="ic" style="background:#ff9f0a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 18V6.500A1.500 1.500 0 0 1 5 5h4.500l2 2.500H19a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 18z"/></svg></div><h3>Files and clipboard</h3><p>Browse the phone, send files and whole folders, copy on one device and paste on another.</p></div><div class="feat"><div class="ic" style="background:#ff375f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg></div><h3>Notifications</h3><p>The phone's notifications on every device, with replies. Each device chooses which apps may notify it.</p></div><div class="feat wide"><div class="ic" style="background:#64d2ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8.500 8.500 0 1 1 16 0M12 14l3.500-4.500"/></svg></div><h3>At a glance</h3><p>Battery, signal and network in widgets and Control Center; switch Wi-Fi and hotspot or find the phone from anywhere at home.</p></div></div></div></section>
+<section id="how"><div class="wrap center"><div class="kicker">Setup</div><h2>Three steps.</h2><p class="sec-lead">No sign-up. Two devices connect with one QR code.</p>
+  <ol class="steps"><li><h3>Put Anteno Gateway on the Android phone</h3><p>The one with the SIM cards. Android 10 or later.</p></li><li><h3>Put Anteno on your other devices</h3><p>iPhone, iPad, Mac, Windows or another Android phone.</p></li><li><h3>Scan the QR code once</h3><p>From then on they connect by themselves over Bluetooth, Wi-Fi or cable.</p></li></ol></div></section>
+<section id="security"><div class="wrap center"><div class="kicker">Privacy</div><h2>Your texts never reach our server.<br>We don't have one.</h2><p class="sec-lead">Your devices connect directly. Every link is encrypted with a key made on your own devices when you scan the QR code.</p>
+  <div class="flow"><div class="node"><b>Android phone</b><span>with the SIMs</span></div><span class="link">⟷ encrypted</span><div class="node"><b>iPhone, Mac, Windows</b><span>your devices</span></div><s class="noserver">Server</s></div>
+  <div class="pains"><div class="pain"><h3>No account</h3><p>No email, no number, no password. Nothing to leak.</p></div><div class="pain"><h3>No tracking</h3><p>No analytics, no ads, no cookies. This site too.</p></div><div class="pain"><h3>Locked chats</h3><p>Lock Anteno or a single conversation with Face ID or Touch ID.</p></div></div></div></section>
+<section id="faq"><div class="wrap narrow"><div class="kicker">Questions</div><h2>Common questions</h2><details class="q"><summary>Does it need the internet?</summary><p>No. Bluetooth alone is enough for calls and texts. Wi-Fi or a cable adds speed, better sound and the phone's screen.</p></details><details class="q"><summary>How many devices can I connect?</summary><p>Several at once: iPhone, iPad, Mac, Windows and another Android phone.</p></details><details class="q"><summary>Can I try it without an Android phone?</summary><p>Yes. On iPhone, iPad and Mac, choose “Try the Demo” on the first screen to see it with sample data.</p></details><details class="q"><summary>What does screen sharing need?</summary><p>Wi-Fi, the phone's hotspot or a cable, and Anteno's helper on the Android phone. The gateway app shows you how to turn it on.</p></details><details class="q"><summary>Where do I get help?</summary><p>Write to <a href="mailto:antenoapp@gmail.com">antenoapp@gmail.com</a> or <a href="https://t.me/AntenoSupportBot">message us on Telegram</a>.</p></details></div></section>
+<section id="download"><div class="wrap"><div class="kicker">Download</div><h2>Get Anteno</h2><p class="sec-lead">You need the gateway on the Android phone and Anteno on at least one other device.</p>
+  <div class="dls"><div class="dl"><h3>Android phone with the SIM</h3><p>Android 10 or later</p><div class="ways"><span class="btn ghost off">Direct download · Coming soon</span></div></div><div class="dl"><h3>Mac</h3><p>macOS 14 or later, Apple silicon and Intel</p><div class="ways"><span class="btn ghost off">App Store · Coming soon</span><a class="btn primary" href="https://github.com/anteno-app/anteno/releases/download/v4.6.0/Anteno-Mac-4.6.0.dmg">Direct download</a></div><p class="note">Version 4.6.0 · 16 MB</p><details class="sha"><summary>SHA-256 checksum</summary><code dir="ltr">162b4b46ca924068fb83ba0a715b0e612284a7a178bcc09afaf343a3d945d43c</code></details><div class="addon"><h4>Add-on: Anteno Connect</h4><p>For the App Store version: adds the USB cable link and the phone's internet over the cable. The direct download already has both.</p><span class="btn ghost off">Get the add-on · Coming soon</span></div></div><div class="dl"><h3>iPhone and iPad</h3><p>iOS and iPadOS 17 or later</p><div class="ways"><span class="btn ghost off">App Store · Coming soon</span></div></div><div class="dl"><h3>Windows</h3><p>Windows 10 or later</p><div class="ways"><span class="btn ghost off">Direct download · Coming soon</span></div></div><div class="dl"><h3>Another Android phone</h3><p>Android 10 or later</p><div class="ways"><span class="btn ghost off">Direct download · Coming soon</span></div></div></div></div></section>
 </main>
-<footer><span>© 2026 Anteno</span><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="mailto:antenoapp@gmail.com">antenoapp@gmail.com</a></footer>
+<footer><div class="wrap"><span>© 2026 Anteno · One SIM. Every device.</span><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="https://t.me/AntenoSupportBot">Telegram</a><a href="https://github.com/anteno-app">GitHub</a><a href="mailto:antenoapp@gmail.com">antenoapp@gmail.com</a></div></footer>
 </body>
 </html>
