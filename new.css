@@ -1,0 +1,65 @@
+/* The new look (2026-12-29): one drawn scene, a picture for each device, light motion. No library, no third-party request. */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,#30d158 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@keyframes run{to{offset-distance:100%}}
+@keyframes drift{50%{transform:translate(4%,-5%) scale(1.08)}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes wave{50%{transform:scaleY(.25)}}
+@keyframes fill{0%{width:6%}70%,100%{width:100%}}
+@keyframes come{0%,8%{opacity:0;transform:translateY(12px)}18%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes shake{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-7deg)}70%,80%,90%{transform:rotate(7deg)}}
+body{overflow-x:clip}
+.js .see{opacity:0}.js .see.in{animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.hero{position:relative}.glow{position:absolute;inset:-60px 0 auto;height:760px;z-index:-1;pointer-events:none;overflow:clip}
+.glow i{position:absolute;width:46vw;height:46vw;max-width:640px;max-height:640px;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 14s ease-in-out infinite}
+.glow i:nth-child(1){background:#0a6fe0;inset-inline-start:4%;top:60px}.glow i:nth-child(2){background:#5e5ce6;inset-inline-end:2%;top:160px;animation-delay:-5s}.glow i:nth-child(3){background:#30d158;inset-inline-start:36%;top:380px;opacity:.13;animation-delay:-9s}
+/* the scene: the phone with the SIM in the middle, what reaches it runs to the devices */
+.scene{position:relative;direction:ltr;max-width:1040px;margin:48px auto 0;aspect-ratio:1040/500}
+.scene svg.lines{position:absolute;inset:0;width:100%;height:100%}.lines path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
+.sc{position:absolute;transform:translate(-50%,-50%)}.sc small{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--muted)}html[lang=fa] .sc small{direction:rtl}
+.dot{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px;border-radius:11px;display:grid;place-items:center;color:#fff;offset-rotate:0deg;animation:run 4.2s cubic-bezier(.5,0,.4,1) infinite;opacity:0;animation-name:run,showdot}
+@keyframes showdot{0%,4%{opacity:0;scale:.5}14%,82%{opacity:1;scale:1}96%,100%{opacity:0;scale:.5}}
+.dot svg,.mini svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .in{position:absolute;inset:0;transform-origin:0 0}
+
+/* drawn devices */
+.dev{background:#0c0d10;color:#f3f4f7;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.35);overflow:hidden;text-align:start;font-size:12px;line-height:1.5}
+.phone{border-radius:28px;padding:9px;width:186px;height:380px}.phone .face{height:100%;border-radius:21px;padding:14px 11px;background:linear-gradient(160deg,#1b2a4a,#101321 60%,#241b3f);display:flex;flex-direction:column;gap:9px;position:relative}
+.phone .cut{width:58px;height:16px;border-radius:10px;background:#000;margin:-4px auto 4px}.phone.hole .cut{width:11px;height:11px}
+.win{border-radius:14px;width:560px;max-width:100%;height:340px;display:flex;flex-direction:column;background:#16181d}
+.win .tb{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#1f2229;color:#a6acb8;flex:none}.win .tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win.ms .tb{justify-content:flex-start}.win.ms .tb u{margin-inline-start:auto;letter-spacing:12px;text-decoration:none}
+.win .bd{flex:1;display:flex;min-height:0}
+.side{width:34%;border-inline-end:1px solid #2a2e37;padding:9px;display:grid;gap:6px;align-content:start}.th{display:flex;gap:8px;align-items:center;border-radius:10px;padding:7px}.th.on{background:#0a6fe0}.th b{display:block;font-size:12px}.th span{opacity:.75;font-size:11px}.av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px;background:#5e5ce6}
+.chat{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}.bub{max-width:76%;padding:8px 12px;border-radius:15px;background:#2a2e37;align-self:flex-start}.bub.me{background:#0a6fe0;align-self:flex-end}
+.play .come{animation:come 7s both infinite}.play .c2{animation-delay:1s}.play .c3{animation-delay:2.2s}
+.clock{text-align:center;font-size:38px;font-weight:700;line-height:1.1;margin-top:8px}.clock small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.nt{background:rgba(255,255,255,.13);border-radius:14px;padding:9px 11px}.nt b{display:block}.nt span{opacity:.8;font-size:11px}
+.ringing{margin-top:auto;background:rgba(0,0,0,.45);border-radius:18px;padding:12px;text-align:center}.ringing b{display:block;font-size:15px}.ringing span{opacity:.75;font-size:11px}.btns{display:flex;justify-content:space-around;margin-top:10px}.btns i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ff3b30}.btns i+i{background:#30d158}.play .btns i+i{animation:ring 1.4s infinite}.btns svg{width:18px;fill:#fff;stroke:none}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tile{border-radius:13px;background:rgba(255,255,255,.12);padding:9px;font-size:11px}.tile.on{background:#0a6fe0}.tile b{display:block;font-size:12px}
+.rail2{width:38px;border-inline-end:1px solid #2a2e37;display:grid;gap:10px;align-content:start;justify-items:center;padding-top:12px}.rail2 i{width:16px;height:16px;border-radius:5px;background:#3a3f4b}.rail2 i.on{background:#2b8fff}
+.fl{flex:1;padding:14px;display:grid;gap:9px;align-content:start}.drop{border:2px dashed #3f4552;border-radius:12px;padding:16px;text-align:center;color:#a6acb8}.row2{background:#22262e;border-radius:11px;padding:9px 12px}.row2 span{color:#a6acb8;font-size:11px}.barr{height:4px;border-radius:2px;background:#343a46;margin-top:7px;overflow:hidden}.barr i{display:block;height:100%;width:62%;background:#2b8fff;border-radius:2px}.play .barr i{animation:fill 5s ease-in-out infinite}
+.own{position:absolute;inset-inline-end:-26px;bottom:-34px;width:138px;height:236px;border-radius:14px;background:#0c0d10;box-shadow:0 0 0 1px #343a46,0 20px 50px rgba(0,0,0,.45);padding:9px;display:flex;flex-direction:column}.own p{margin:auto 0 8px;text-align:end;font-size:24px;direction:ltr}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;direction:ltr}.keys i{aspect-ratio:1;border-radius:50%;background:#262a33;display:grid;place-items:center;font-style:normal;font-size:11px}.keys i.o{background:#ff9f0a}
+/* a device each */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tabs button{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:999px;padding:10px 20px;background:var(--card);color:var(--fg);cursor:pointer;transition:background .25s,color .25s}.tabs button[aria-selected=true]{background:#0a6fe0;color:#fff}.tabs em{font-style:normal;font-weight:500;font-size:12px;opacity:.75;margin-inline-start:6px}
+.show{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;background:var(--card);border-radius:32px;padding:46px;min-height:500px;overflow:clip}.show[hidden]{display:none}.show ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:12px}.show li{display:flex;gap:11px;color:var(--muted)}.show li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:.62em}.show h3{font-size:clamp(24px,3vw,32px)}.pic{display:grid;place-items:center;position:relative}.pic>div{position:relative;max-width:100%}
+.show.in2 .pic{animation:up .55s both}
+@media(max-width:900px){.show{grid-template-columns:1fr;padding:26px;gap:26px}.own{inset-inline-end:0;bottom:-14px;width:112px;height:196px}.win{height:290px}.side{display:none}}
+/* lift */
+.feat,.pain,.dl{transition:transform .3s,box-shadow .3s}@media(hover:hover){.feat:hover,.pain:hover,.dl:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}}
+/* Pezhvak: an add-on with a page of its own */
+.pzv{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;border-radius:32px;padding:46px;color:#fff;background:radial-gradient(120% 140% at 0 0,#2b5bd7,#1b2f86 45%,#141a45)}.pzv .tag{display:inline-block;border-radius:999px;background:rgba(255,255,255,.16);padding:5px 14px;font-size:13px;font-weight:700;margin-bottom:14px}.pzv h2{margin-bottom:10px}.pzv p{color:rgba(255,255,255,.82);margin:0 0 14px}.pzv ul{margin:0 0 22px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.pzv li{border-radius:999px;padding:6px 13px;font-size:14px;background:rgba(255,255,255,.12)}.pzv .btn.primary{background:#fff;color:#1b2f86}.pzv .btn.off{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.8)!important}
+.voice{background:rgba(0,0,0,.25);border-radius:24px;padding:26px}.bars{display:flex;gap:5px;align-items:center;height:70px;direction:ltr}.bars i{flex:1;border-radius:4px;background:#8fb4ff;height:var(--h);animation:wave 1.1s ease-in-out infinite;animation-delay:var(--w)}.said{margin-top:18px;font-size:18px;font-weight:600;min-height:3.4em}.said span{opacity:.18;transition:opacity .35s}.said span.on{opacity:1}
+@media(max-width:860px){.pzv{grid-template-columns:1fr;padding:28px}}
+/* download: the gateway first, and not like the others */
+.gw{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;border-radius:32px;padding:36px;margin-bottom:46px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#ff9f0a,#ff375f 45%,#0a6fe0) border-box;border:3px solid transparent;box-shadow:0 24px 70px color-mix(in srgb,#ff9f0a 16%,transparent)}
+.gw .must{display:inline-block;background:#ff9f0a;color:#231400;font-weight:800;font-size:14px;border-radius:999px;padding:6px 15px;margin-bottom:12px}.gw h3{font-size:clamp(25px,3.2vw,34px);margin:0}.gw .who{font-weight:700;margin:2px 0 8px}.gw p{margin:0 0 6px;color:var(--muted)}.gw .btn{background:#ff9f0a!important;color:#231400!important;padding:15px 30px;font-size:17px}.gw .btns2{text-align:center}
+.simphone{width:104px;height:178px;border-radius:20px;border:5px solid var(--fg);display:grid;place-items:center;position:relative}.simphone svg{width:52px;fill:none;stroke:#ff9f0a;stroke-width:1.8;stroke-linejoin:round}.simphone::after,.simphone::before{content:"";position:absolute;inset:-14px;border-radius:30px;border:2px solid #ff9f0a;opacity:0;animation:out 2.8s infinite}.simphone::before{animation-delay:1.4s}@keyframes out{0%{opacity:.6;transform:scale(.94)}100%{opacity:0;transform:scale(1.18)}}
+.step2{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:22px;font-weight:800}.step2 i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#0a6fe0;color:#fff;font-size:17px}.step2.one i{background:#ff9f0a;color:#231400}
+@media(max-width:860px){.gw{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .see{opacity:1}.dot{opacity:0}.said span{opacity:1}}
+.glow{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.hero{padding-top:44px}.scene{margin-top:36px}
+.slim{display:none}.show>*,.pzv>*{min-width:0}.pic>div,.win{max-width:100%}
+@media(max-width:700px){.big{display:none}.slim{display:block;max-width:420px;margin-top:26px}.show ul{padding:0}.pic{width:100%}.pic>div:not(.phone){width:100%}}
+.pic{grid-template-columns:minmax(0,1fr)}@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}}
